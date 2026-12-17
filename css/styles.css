@@ -791,18 +791,13 @@ p {
   max-width: 44rem;
   margin-inline: auto;
   margin-bottom: clamp(2rem, 4vw, 3rem);
+  text-align: center;
 }
 
-@media (min-width: 900px) {
-  .diptych-header {
-    margin-inline: auto;
-    max-width: var(--container-max);
-  }
-
-  .diptych-header h2,
-  .diptych-header .section-sub {
-    max-width: 44rem;
-  }
+.diptych-header h2,
+.diptych-header .section-sub {
+  max-width: 44rem;
+  margin-inline: auto;
 }
 
 .diptych-split {
