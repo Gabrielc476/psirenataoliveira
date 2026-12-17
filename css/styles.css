@@ -1099,34 +1099,19 @@ p {
 }
 
 .about-credentials {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
-  gap: 0.45rem 0.9rem;
-  padding: 0.85rem 1.15rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 0.55rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.52rem 1.15rem;
   background-color: var(--surface-paper);
   border: 1px solid var(--line-ink);
-  border-radius: var(--radius-md);
-  margin-top: 0.85rem;
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--brand-wine-deep);
-}
-
-.about-pillars {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1.25rem;
-  list-style: none;
-  padding: 0;
-}
-
-.about-pillars li {
-  padding: 0.35rem 0.85rem;
   border-radius: var(--radius-pill);
-  background-color: var(--surface-paper);
-  border: 1px solid var(--line-ink);
-  font-size: 0.85rem;
+  margin-top: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--brand-wine-deep);
 }
