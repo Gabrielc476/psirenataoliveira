@@ -25,7 +25,7 @@
       bioDetail: prof.bioDetail || "",
       feePolicy: prof.feePolicy || "",
       inPersonCity: features.inPersonCity || "",
-      inPersonAddress: features.inPersonAddress ? `— ${features.inPersonAddress}` : "",
+      inPersonAddress: features.inPersonAddress ? `, ${features.inPersonAddress}` : "",
       instagramHandle: contact.instagramHandle || "@psi.renataoliveira",
     };
 
@@ -471,7 +471,7 @@
           }
         }
 
-        const feedback = copied ? "Mensagem copiada" : "Texto selecionado — toque em Copiar";
+        const feedback = copied ? "Mensagem copiada" : "Texto selecionado. Toque em Copiar";
         copyLabel.textContent = feedback;
         if (copyLive) copyLive.textContent = feedback;
         setTimeout(() => {
