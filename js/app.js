@@ -26,7 +26,7 @@
       feePolicy: prof.feePolicy || "",
       inPersonCity: features.inPersonCity || "",
       inPersonAddress: features.inPersonAddress ? `— ${features.inPersonAddress}` : "",
-      instagramHandle: contact.instagramHandle || "@renataoliveira.psi",
+      instagramHandle: contact.instagramHandle || "@psi.renataoliveira",
     };
 
     document.querySelectorAll("[data-config]").forEach((el) => {
@@ -124,11 +124,11 @@
       label: "2. Contextualize seu momento de carreira (até 3 pontos):",
       items: [
         { short: "Transição para liderança", full: "transição para cargos de gestão ou diretoria" },
+        { short: "Orientação profissional", full: "orientação profissional e redefinição de rota" },
         { short: "Posicionamento e voz", full: "posicionamento profissional e conversas difíceis" },
-        { short: "Estagnação ou mudança", full: "reavaliação de rota e mudança de área ou empresa" },
-        { short: "Crescer sem se perder", full: "crescimento sustentável sem perder a saúde" },
-        { short: "Decisões estratégicas", full: "clareza para decisões importantes de carreira" },
-        { short: "Insegurança em novo cargo", full: "insegurança ao assumir novas responsabilidades" },
+        { short: "Crescer sem se perder", full: "crescimento sustentável sem se perder de si" },
+        { short: "Aposentadoria / novo ciclo", full: "preparação emocional e de carreira para aposentadoria ou novo ciclo" },
+        { short: "Empresas · NR-1 / Palestras", full: "palestras organizacionais e ações de saúde mental alinhadas à NR-1" },
       ],
     },
     avaliar: {
@@ -136,7 +136,7 @@
       items: [
         { short: "Sobrecarga e exaustão", full: "sobrecarga de trabalho e exaustão" },
         { short: "Ansiedade de liderança", full: "ansiedade de liderança" },
-        { short: "Terapia ou mentoria?", full: "entender se o melhor caminho agora é psicoterapia ou mentoria" },
+        { short: "Terapia (TCC) ou mentoria?", full: "entender se o melhor caminho agora é psicoterapia (TCC) ou mentoria" },
         { short: "Trabalho × Família", full: "equilíbrio entre trabalho e vida pessoal" },
         { short: "Próximo passo na carreira", full: "decisões e próximo passo na carreira" },
       ],
@@ -144,9 +144,9 @@
   };
 
   const pillarLabels = {
-    psicoterapia: "Psicoterapia Clínica",
+    psicoterapia: "Psicoterapia Clínica (TCC)",
     carreira: "Mentoria de Carreira e Orientação Profissional",
-    avaliar: "entender qual formato faz mais sentido para o meu momento (Psicoterapia ou Mentoria)",
+    avaliar: "entender qual formato faz mais sentido para o meu momento (Psicoterapia em TCC ou Mentoria)",
   };
 
   function getCurrentTopics() {
@@ -357,12 +357,19 @@
       });
     });
 
-    // Ponte dos Pilares (Díptico Marsala / Oliva) -> Check-in
+    // Ponte dos Pilares (Díptico Marsala / Oliva / Corporativo) -> Check-in
     document.querySelectorAll("[data-select-pillar]").forEach((cta) => {
       cta.addEventListener("click", () => {
         const targetPillar = cta.getAttribute("data-select-pillar");
+        const targetTopic = cta.getAttribute("data-select-topic");
         if (targetPillar) {
           setActivePillar(targetPillar);
+          if (targetTopic) {
+            const list = state.topicsByPillar[targetPillar] || [];
+            if (!list.includes(targetTopic)) {
+              toggleTopic(targetPillar, targetTopic);
+            }
+          }
         }
       });
     });
