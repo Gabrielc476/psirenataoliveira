@@ -16,9 +16,9 @@ window.RENATA_CONFIG = {
     approach: "Terapia Cognitivo-Comportamental (TCC) aliada à vivência na área organizacional",
     audienceSummary: "Profissionais que lidam com rotinas exigentes e sobrecarga no trabalho",
     bioLead:
-      "Trabalho com uma psicologia séria e acolhedora, sem rigidez e sem fórmulas prontas.",
+      "Sou psicóloga clínica (CRP 13/14591) e atuo com Terapia Cognitivo-Comportamental (TCC) aliada à minha vivência na área organizacional.",
     bioDetail:
-      "Sou psicóloga clínica (CRP 13/14591) e uno a Terapia Cognitivo-Comportamental (TCC) à minha experiência na área organizacional. Conheço de perto a pressão por resultados e o peso de sustentar muitas responsabilidades ao mesmo tempo. No consultório, ajudo você a organizar o que está pesando na rotina e a tomar decisões com mais clareza.",
+      "No meu trabalho, busco unir uma escuta séria e acolhedora, sem rigidez, para acompanhar você tanto na psicoterapia quanto em decisões de carreira, sempre respeitando o seu momento.",
     feePolicy:
       "Em conformidade com o Código de Ética do CFP, os valores e formatos das sessões são informados diretamente no primeiro contato.",
   },
