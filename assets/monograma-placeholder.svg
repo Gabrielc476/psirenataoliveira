@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 96" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- Cápsula externa vertical fiel ao monograma das artes do Instagram -->
+  <rect x="10" y="6" width="44" height="84" rx="22" />
+  <!-- Haste e pétalas orgânicas em linha contínua -->
+  <path d="M32 90V52" />
+  <path d="M32 68C22 65 18 55 20 45C27 47 32 54 32 63" />
+  <path d="M32 61C42 58 46 47 43 38C36 40 32 48 32 57" />
+  <path d="M32 52C23 47 21 34 27 23C31 16 37 16 40 23C43 31 39 42 32 46" />
+  <path d="M27 29C31 24 36 25 36 31C36 36 31 40 27 38" />
+</svg>
