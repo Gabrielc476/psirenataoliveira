@@ -162,14 +162,21 @@
 
   function buildMessage() {
     const firstName = (prof.name || "Renata").split(" ")[0];
-    const modality = features.inPersonService ? "on-line ou presencial" : "on-line";
+    const modalitySuffix =
+      features.onlineService && features.inPersonService
+        ? " (on-line ou presencial)"
+        : features.onlineService
+          ? " (on-line)"
+          : features.inPersonService
+            ? " (presencial)"
+            : "";
 
     if (state.discreet) {
       const discreetSubject =
         state.pillar === "avaliar"
           ? "entender o funcionamento e consultar horários"
           : `consultar funcionamento, valores e horários para ${pillarLabels[state.pillar]}`;
-      return `Olá, ${firstName}! Vim pelo seu site e gostaria de ${discreetSubject} ${state.period} (${modality}).`;
+      return `Olá, ${firstName}! Vim pelo seu site e gostaria de ${discreetSubject} ${state.period}${modalitySuffix}.`;
     }
 
     const frente =
@@ -186,7 +193,7 @@
           : ` Hoje o que mais tem pesado na minha rotina é ${formatTopicsList(topics)}.`;
     }
 
-    return `Olá, ${firstName}! Vim pelo seu site e ${frente}.${topicsText} Tenho preferência por horários ${state.period} (${modality}).`;
+    return `Olá, ${firstName}! Vim pelo seu site e ${frente}.${topicsText} Tenho preferência por horários ${state.period}${modalitySuffix}.`;
   }
 
   function updateWhatsappLink(msg) {

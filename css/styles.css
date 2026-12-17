@@ -1154,6 +1154,10 @@ p {
   border-top: 1px solid var(--line-ink);
 }
 
+.modalities-ledger:not(:has(.modality-row:not([hidden]))) {
+  display: none;
+}
+
 .modality-row {
   padding-block: 1.05rem;
   border-bottom: 1px solid var(--line-ink);

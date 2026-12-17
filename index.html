@@ -16,7 +16,7 @@
     />
     <meta
       property="og:description"
-      content="Sua carreira importa. Você também. Atendimento psicológico on-line em TCC e mentoria de carreira para quem sustenta alta demanda."
+      content="Sua carreira importa. Você também. Psicoterapia em TCC e mentoria de carreira para quem sustenta alta demanda e quer crescer sem se perder de si."
     />
 
     <link
@@ -151,7 +151,14 @@
                 </svg>
                 <span>Sigilo ético (CFP)</span>
               </li>
-              <li data-feature="onlineService">
+              <li>
+                <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+                <span>TCC · CRP 13/14591</span>
+              </li>
+              <li data-feature="onlineService" hidden>
                 <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="2" y="4" width="20" height="14" rx="2" />
                   <path d="M8 21h8M12 18v3" />
@@ -163,9 +170,9 @@
                   <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                   <circle cx="12" cy="10" r="3" />
                 </svg>
-                <span>Presencial · <span data-config="inPersonCity">João Pessoa, PB</span></span>
+                <span>Presencial · <span data-config="inPersonCity"></span></span>
               </li>
-              <li data-feature="reimbursementInvoice">
+              <li data-feature="reimbursementInvoice" hidden>
                 <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
                   <path d="M14 2v6h6M8 13h8M8 17h5" />
@@ -373,19 +380,18 @@
           <article class="diptych-pane diptych-pane--wine">
             <div class="diptych-pane__inner">
               <div class="diptych-pane__meta">
-                <span>Saúde Mental · Terapia Cognitivo-Comportamental · Reembolsável via NF/Recibo</span>
+                <span>Saúde Mental · Terapia Cognitivo-Comportamental (TCC)</span>
               </div>
               <h3>I. Psicoterapia Clínica (TCC)</h3>
               <p class="diptych-pane__lead">
-                Escuta clínica baseada em evidências para elaborar a sobrecarga acumulada,
-                interromper o ciclo do esgotamento e reconstruir limites reais diante da pressão.
+                Escuta clínica estruturada para elaborar a sobrecarga acumulada, interromper o
+                ciclo do esgotamento e reconstruir limites reais diante da pressão.
               </p>
 
               <ul class="diptych-list">
                 <li>Tratamento clínico de estresse no trabalho, burnout e ansiedade de liderança</li>
                 <li>Manejo da autocrítica, síndrome do impostor e dificuldade de desligar</li>
                 <li>Reorganização de fronteiras entre metas profissionais e vida familiar</li>
-                <li>Emissão de recibo / nota fiscal para solicitação de reembolso no plano de saúde</li>
               </ul>
 
               <div class="diptych-pane__cta">
@@ -407,7 +413,7 @@
           <article class="diptych-pane diptych-pane--olive">
             <div class="diptych-pane__inner">
               <div class="diptych-pane__meta">
-                <span>Desenvolvimento · Vivência Organizacional (sem reembolso médico)</span>
+                <span>Desenvolvimento · Vivência Organizacional</span>
               </div>
               <h3>II. Mentoria de Carreira &amp; Orientação Profissional</h3>
               <p class="diptych-pane__motto">“Para crescer sem se perder de si.”</p>
@@ -467,10 +473,10 @@
           <div class="process-intro">
             <h2>O crescimento é uma construção. <em>E começa sem burocracia.</em></h2>
             <p class="section-sub">
-              A pausa também transforma. Sessões de <strong>50 minutos</strong>, com frequência
-              inicial semanal e horários pensados para quem sustenta rotinas exigentes.
+              A pausa também transforma. Um caminho sem formulários longos nem exposição
+              desnecessária, pensado para quem sustenta rotinas exigentes.
             </p>
-            <p class="process-window" data-config="scheduleWindow"></p>
+            <p class="process-window" data-config="scheduleWindow" hidden></p>
             <a href="#checkin" class="btn btn--wine">Preparar minha mensagem</a>
           </div>
 
@@ -576,27 +582,26 @@
             </ul>
 
             <div class="modalities-ledger">
-              <div class="modality-row" data-feature="onlineService">
+              <div class="modality-row" data-feature="onlineService" hidden>
                 <h3>Atendimento On-line</h3>
                 <p>
-                  Sessões por videochamada em ambiente sigiloso para todo o Brasil e brasileiros no
-                  exterior, com a mesma profundidade clínica do presencial.
+                  Sessões por videochamada em ambiente sigiloso, com a mesma profundidade clínica do presencial.
                 </p>
               </div>
 
               <div class="modality-row" data-feature="inPersonService" hidden>
                 <h3>Atendimento Presencial</h3>
                 <p>
-                  Consultório em <span data-config="inPersonCity">João Pessoa, PB</span>
+                  Consultório em <span data-config="inPersonCity"></span>
                   <span data-config="inPersonAddress"></span>, mediante agendamento prévio.
                 </p>
               </div>
 
-              <div class="modality-row" data-feature="reimbursementInvoice">
+              <div class="modality-row" data-feature="reimbursementInvoice" hidden>
                 <h3>Reembolso pelo Plano de Saúde (Psicoterapia)</h3>
                 <p>
                   Emissão de recibo / nota fiscal com registro <span data-config="crp">CRP 13/14591</span>
-                  exclusivamente para sessões de Psicoterapia Clínica, conforme regras do seu convênio.
+                  para solicitação de reembolso, conforme regras do seu convênio.
                 </p>
               </div>
             </div>
@@ -747,8 +752,8 @@
           <div class="faq-intro">
             <h2>Dúvidas frequentes</h2>
             <p class="section-sub">
-              Respostas diretas sobre formato, sigilo, reembolso e a diferença entre psicoterapia e
-              mentoria de carreira.
+              Respostas diretas sobre formato, sigilo e a diferença entre psicoterapia e mentoria
+              de carreira.
             </p>
           </div>
 
@@ -788,45 +793,12 @@
 
             <div class="faq-item">
               <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-3">
-                <span>Como funciona o reembolso pelo plano de saúde corporativo?</span>
-                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M6 9l6 6 6-6" />
-                </svg>
-              </button>
-              <div class="faq-panel" id="faq-3" hidden>
-                <p>
-                  Nas sessões de <strong>Psicoterapia Clínica</strong> é emitido recibo/nota fiscal
-                  com registro profissional (<span data-config="crp">CRP 13/14591</span>) para você
-                  solicitar reembolso junto ao seu convênio, conforme as regras da sua operadora.
-                  Processos exclusivos de Mentoria de Carreira não se enquadram em reembolso médico.
-                </p>
-              </div>
-            </div>
-
-            <div class="faq-item">
-              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-4">
-                <span>A psicoterapia on-line funciona bem para rotinas executivas?</span>
-                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M6 9l6 6 6-6" />
-                </svg>
-              </button>
-              <div class="faq-panel" id="faq-4" hidden>
-                <p>
-                  Sim. Regulamentado pelo CFP, o atendimento on-line mantém o mesmo sigilo e rigor
-                  clínico do presencial, eliminando deslocamentos e facilitando a constância para
-                  quem viaja ou tem agenda apertada.
-                </p>
-              </div>
-            </div>
-
-            <div class="faq-item">
-              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-5">
                 <span>O acompanhamento emite atestado para afastamento do trabalho?</span>
                 <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M6 9l6 6 6-6" />
                 </svg>
               </button>
-              <div class="faq-panel" id="faq-5" hidden>
+              <div class="faq-panel" id="faq-3" hidden>
                 <p>
                   Conforme a legislação vigente, a emissão de atestado para afastamento laboral é
                   atribuição médica (psiquiatra ou médico do trabalho). Quando indicado, a psicóloga

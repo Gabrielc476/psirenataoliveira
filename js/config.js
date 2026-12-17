@@ -12,7 +12,7 @@ window.RENATA_CONFIG = {
     title: "Psicóloga",
     crp: "CRP 13/14591",
     motto: "Para crescer sem se perder de si.",
-    scheduleWindow: "Seg. a sex. · horários compatíveis com agenda executiva (início da manhã e pós-expediente)",
+    scheduleWindow: "",
     approach: "Terapia Cognitivo-Comportamental (TCC) aliada à vivência na área organizacional",
     audienceSummary: "Banqueiros, gerentes, coordenadores, diretores e especialistas (28 a 50 anos)",
     bioLead:
@@ -20,7 +20,7 @@ window.RENATA_CONFIG = {
     bioDetail:
       "Psicóloga clínica (CRP 13/14591), une a escuta estruturada da Terapia Cognitivo-Comportamental (TCC) à vivência na área organizacional. Esse repertório permite olhar para a pessoa por trás do cargo e da rotina — acolhendo o cansaço sem julgamento e trazendo assertividade para os próximos passos, sempre com você como protagonista da própria história.",
     feePolicy:
-      "Em conformidade com o Código de Ética do CFP, os valores das sessões são informados diretamente no primeiro contato, com emissão de recibo/NF para solicitação de reembolso nos atendimentos de Psicoterapia Clínica.",
+      "Em conformidade com o Código de Ética do CFP, os valores e formatos das sessões são informados diretamente no primeiro contato.",
   },
 
   contact: {
@@ -30,13 +30,13 @@ window.RENATA_CONFIG = {
     email: "", // Opcional
   },
 
-  // Chaves modulares: ligue/desligue em 1 linha conforme necessidade
+  // Chaves modulares: ligue/desligue após confirmação da Renata
   features: {
-    onlineService: true,
-    inPersonService: false, // Trocar para true se atender presencialmente
-    inPersonCity: "João Pessoa, PB",
+    onlineService: false, // Aguardando confirmação da Renata
+    inPersonService: false, // Aguardando confirmação da Renata
+    inPersonCity: "",
     inPersonAddress: "",
-    reimbursementInvoice: true, // Destaque de recibo/NF para reembolso de plano de saúde (Psicoterapia)
+    reimbursementInvoice: false, // Aguardando confirmação da Renata
     floatingWhatsapp: true,
   },
 
