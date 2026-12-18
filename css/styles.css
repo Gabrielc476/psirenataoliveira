@@ -702,48 +702,118 @@ p {
 
 .signals-ledger {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: 1fr;
+  gap: 1rem;
   list-style: none;
   padding: 0;
   margin: 0;
+}
+
+@media (min-width: 640px) {
+  .signals-ledger {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .signals-ledger {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 .signal-row {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.1rem;
-  padding: 1.55rem;
+  gap: 0.95rem;
+  padding: 1.3rem;
   background-color: var(--surface-paper);
   border: 1px solid var(--line-ink);
+  border-top: 3px solid var(--brand-wine);
   border-radius: var(--radius-md);
   box-shadow: 0 10px 26px -20px rgba(34, 23, 24, 0.25);
-  transition: transform 0.25s var(--ease-editorial), border-color 0.2s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s var(--ease-editorial), border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.25s ease;
 }
 
-.signal-row:hover {
-  transform: translateY(-2px);
-  border-color: var(--brand-terracotta);
-  box-shadow: 0 16px 32px -20px rgba(109, 53, 60, 0.22);
+.signal-row--olive {
+  border-top-color: var(--brand-olive);
+}
+
+.signal-row__tag {
+  display: inline-block;
+  margin-bottom: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand-wine);
+}
+
+.signal-row--olive .signal-row__tag {
+  color: var(--brand-olive);
+}
+
+.signal-row--wine:hover {
+  transform: translateY(-3px);
+  border-color: var(--brand-wine);
+  background-color: #f6eae8;
+  box-shadow: 0 18px 36px -18px rgba(118, 61, 70, 0.28);
+}
+
+.signal-row--olive:hover {
+  transform: translateY(-3px);
+  border-color: var(--brand-olive);
+  background-color: #f2f2e4;
+  box-shadow: 0 18px 36px -18px rgba(98, 97, 33, 0.28);
+}
+
+.signal-row--wine:has(.signal-toggle[aria-pressed="true"]) {
+  border-color: var(--brand-wine);
+  background-color: var(--brand-wine);
+  color: var(--ink-on-dark);
+  box-shadow: 0 18px 36px -18px rgba(118, 61, 70, 0.45);
+}
+
+.signal-row--olive:has(.signal-toggle[aria-pressed="true"]) {
+  border-color: var(--brand-olive);
+  background-color: var(--brand-olive);
+  color: var(--ink-on-dark);
+  box-shadow: 0 18px 36px -18px rgba(98, 97, 33, 0.45);
+}
+
+.signal-row:has(.signal-toggle[aria-pressed="true"]) .signal-row__tag,
+.signal-row:has(.signal-toggle[aria-pressed="true"]) .signal-quote {
+  color: var(--brand-terracotta-on-dark);
+}
+
+.signal-row:has(.signal-toggle[aria-pressed="true"]) .signal-row__title h3 {
+  color: var(--ink-on-dark);
+}
+
+.signal-row:has(.signal-toggle[aria-pressed="true"]) .signal-row__desc {
+  color: var(--ink-muted-on-dark);
 }
 
 .signal-row__title h3 {
-  font-size: 1.32rem;
+  font-size: 1.2rem;
   color: var(--ink-primary);
 }
 
 .signal-quote {
-  margin-top: 0.45rem;
+  margin-top: 0.4rem;
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 1.08rem;
+  font-size: 1rem;
   color: var(--brand-wine-deep);
-  line-height: 1.45;
+  line-height: 1.42;
+}
+
+.signal-row--olive .signal-quote {
+  color: var(--brand-olive-deep);
 }
 
 .signal-row__desc {
-  font-size: 0.98rem;
+  font-size: 0.92rem;
   color: var(--ink-secondary);
 }
 
@@ -757,7 +827,7 @@ p {
   border-radius: var(--radius-pill);
   border: 1px solid var(--line-control);
   background-color: var(--bg-parchment);
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -768,15 +838,20 @@ p {
   border-color: var(--brand-wine);
 }
 
+.signal-row--olive .signal-toggle:hover {
+  border-color: var(--brand-olive);
+}
+
 .signal-toggle[aria-pressed="true"] {
-  background-color: var(--brand-wine);
-  border-color: var(--brand-wine);
-  color: var(--ink-on-dark);
+  background-color: var(--surface-paper);
+  border-color: var(--surface-paper);
+  color: var(--brand-wine-deep);
 }
 
 .signal-toggle[data-signal-pillar="carreira"][aria-pressed="true"] {
-  background-color: var(--brand-olive);
-  border-color: var(--brand-olive);
+  background-color: var(--surface-paper);
+  border-color: var(--surface-paper);
+  color: var(--brand-olive-deep);
 }
 
 /* ==========================================================================
@@ -1286,7 +1361,18 @@ p {
   font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.radio-pill:hover input:not(:checked) + span {
+  border-color: var(--brand-wine);
+  background-color: rgba(118, 61, 70, 0.08);
+  transform: translateY(-1px);
+}
+
+.checkin-shell[data-active-pillar="carreira"] .radio-pill:hover input:not(:checked) + span {
+  border-color: var(--brand-olive);
+  background-color: rgba(98, 97, 33, 0.08);
 }
 
 .radio-pill input:focus-visible + span {
@@ -1307,16 +1393,14 @@ p {
 
 /* Switch de Modo Discreto (>=3:1 contraste em repouso) */
 .discreet-row {
-  padding: 0.95rem 1.1rem;
-  border-radius: var(--radius-sm);
-  background-color: var(--bg-parchment);
-  border: 1px solid var(--line-control);
+  padding: 0;
 }
 
 .switch-label {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
   cursor: pointer;
 }
 
@@ -1415,6 +1499,13 @@ p {
 
 .chip:hover:not(:disabled) {
   border-color: var(--brand-wine);
+  background-color: rgba(118, 61, 70, 0.08);
+  transform: translateY(-1px);
+}
+
+.checkin-shell[data-active-pillar="carreira"] .chip:hover:not(:disabled) {
+  border-color: var(--brand-olive);
+  background-color: rgba(98, 97, 33, 0.08);
 }
 
 .chip:disabled {
@@ -1423,16 +1514,16 @@ p {
 }
 
 .chip[aria-pressed="true"] {
-  background-color: rgba(109, 53, 60, 0.14);
+  background-color: var(--brand-wine);
   border-color: var(--brand-wine);
-  color: var(--brand-wine-deep);
+  color: var(--ink-on-dark);
   font-weight: 600;
 }
 
 .checkin-shell[data-active-pillar="carreira"] .chip[aria-pressed="true"] {
-  background-color: rgba(85, 91, 25, 0.16);
+  background-color: var(--brand-olive);
   border-color: var(--brand-olive);
-  color: var(--brand-olive-deep);
+  color: var(--ink-on-dark);
 }
 
 .topics-hint {
@@ -1455,6 +1546,59 @@ p {
 
 .checkin-shell[data-active-pillar="carreira"] .checkin-preview {
   background: linear-gradient(160deg, var(--brand-olive) 0%, var(--brand-olive-deep) 100%);
+}
+
+/* Cor neutra oficial da paleta (Creme #EBE7DC) quando Psicoterapia e Carreira estão selecionados juntos */
+.checkin-shell[data-both-pillars="true"] .checkin-preview {
+  background: #ebe7dc;
+  color: var(--ink-primary);
+  border: 1px solid var(--line-ink);
+}
+
+.checkin-shell[data-both-pillars="true"] .checkin-preview :focus-visible {
+  outline: 2px solid var(--ink-primary);
+}
+
+.checkin-shell[data-both-pillars="true"] .preview-title {
+  color: var(--ink-primary);
+}
+
+.checkin-shell[data-both-pillars="true"] .preview-reset {
+  color: var(--ink-secondary);
+}
+
+.checkin-shell[data-both-pillars="true"] .preview-paper {
+  border-color: var(--line-control);
+}
+
+.checkin-shell[data-both-pillars="true"] .demo-notice {
+  background-color: rgba(255, 255, 255, 0.72);
+  border-color: var(--line-ink);
+  color: var(--ink-secondary);
+}
+
+.checkin-shell[data-both-pillars="true"] .checkin-preview .btn--wine {
+  background-color: var(--ink-primary);
+  color: var(--ink-on-dark);
+  box-shadow: 0 10px 24px -14px rgba(23, 14, 15, 0.35);
+}
+
+.checkin-shell[data-both-pillars="true"] .checkin-preview .btn--wine:hover {
+  background-color: var(--ink-secondary);
+}
+
+.checkin-shell[data-both-pillars="true"] .checkin-preview .btn--ghost {
+  border-color: var(--line-control);
+  color: var(--ink-primary);
+}
+
+.checkin-shell[data-both-pillars="true"] .checkin-preview .btn--ghost:hover {
+  background-color: rgba(23, 14, 15, 0.06);
+  border-color: var(--ink-primary);
+}
+
+.checkin-shell[data-both-pillars="true"] .preview-note {
+  color: var(--ink-secondary);
 }
 
 .checkin-preview :focus-visible {

@@ -110,7 +110,7 @@
 
   const pillarTopics = {
     psicoterapia: {
-      label: "2. Contextualize sua rotina (até 3 pontos):",
+      label: "2. Contextualize sua rotina:",
       items: [
         { short: "Sobrecarga e pressão", full: "sobrecarga de trabalho e pressão por resultado" },
         { short: "Sinais de burnout", full: "sinais de burnout e cansaço que não passa" },
@@ -121,7 +121,7 @@
       ],
     },
     carreira: {
-      label: "2. Contextualize seu momento de carreira (até 3 pontos):",
+      label: "2. Contextualize seu momento de carreira:",
       items: [
         { short: "Transição para liderança", full: "transição para cargos de gestão ou diretoria" },
         { short: "Orientação profissional", full: "orientação profissional e redefinição de rota" },
@@ -132,7 +132,7 @@
       ],
     },
     avaliar: {
-      label: "2. Sinalize o que mais pesa hoje (até 3 pontos):",
+      label: "2. Sinalize o que mais pesa hoje:",
       items: [
         { short: "Sobrecarga e exaustão", full: "sobrecarga de trabalho e exaustão" },
         { short: "Ansiedade de liderança", full: "ansiedade de liderança" },
@@ -156,8 +156,7 @@
   function formatTopicsList(items) {
     if (items.length === 0) return "";
     if (items.length === 1) return items[0];
-    if (items.length === 2) return `${items[0]} e ${items[1]}`;
-    return `${items[0]}, ${items[1]} e ${items[2]}`;
+    return `${items.slice(0, -1).join(", ")} e ${items[items.length - 1]}`;
   }
 
   function buildMessage() {
@@ -171,26 +170,36 @@
             ? " (presencial)"
             : "";
 
+    const psiTopics = state.topicsByPillar.psicoterapia || [];
+    const carreiraTopics = state.topicsByPillar.carreira || [];
+    const hasBothPillars = psiTopics.length > 0 && carreiraTopics.length > 0;
+
     if (state.discreet) {
-      const discreetSubject =
-        state.pillar === "avaliar"
+      const discreetSubject = hasBothPillars
+        ? `consultar funcionamento, valores e horários para ${pillarLabels.psicoterapia} e ${pillarLabels.carreira}`
+        : state.pillar === "avaliar"
           ? "entender o funcionamento e consultar horários"
           : `consultar funcionamento, valores e horários para ${pillarLabels[state.pillar]}`;
       return `Olá, ${firstName}! Vim pelo seu site e gostaria de ${discreetSubject} ${state.period}${modalitySuffix}.`;
     }
 
-    const frente =
-      state.pillar === "avaliar"
+    const frente = hasBothPillars
+      ? `gostaria de verificar disponibilidade e valores para ${pillarLabels.psicoterapia} e ${pillarLabels.carreira}`
+      : state.pillar === "avaliar"
         ? `gostaria de ${pillarLabels.avaliar}`
         : `gostaria de verificar disponibilidade e valores para ${pillarLabels[state.pillar]}`;
 
-    const topics = getCurrentTopics();
     let topicsText = "";
-    if (topics.length > 0) {
-      topicsText =
-        state.pillar === "carreira"
-          ? ` Hoje busco apoio principalmente com ${formatTopicsList(topics)}.`
-          : ` Hoje o que mais tem pesado na minha rotina é ${formatTopicsList(topics)}.`;
+    if (hasBothPillars) {
+      topicsText = ` Hoje o que mais tem pesado na minha rotina é ${formatTopicsList(psiTopics)}, e em carreira busco apoio com ${formatTopicsList(carreiraTopics)}.`;
+    } else {
+      const topics = getCurrentTopics();
+      if (topics.length > 0) {
+        topicsText =
+          state.pillar === "carreira"
+            ? ` Hoje busco apoio principalmente com ${formatTopicsList(topics)}.`
+            : ` Hoje o que mais tem pesado na minha rotina é ${formatTopicsList(topics)}.`;
+      }
     }
 
     return `Olá, ${firstName}! Vim pelo seu site e ${frente}.${topicsText} Tenho preferência por horários ${state.period}${modalitySuffix}.`;
@@ -219,12 +228,24 @@
       0
     );
 
-    // Atualiza contador no topo de #sinais
+    // Atualiza contador no topo de #sinais e estado neutro combinado no #checkin
     const counterEl = document.getElementById("signals-counter");
     const jumpLink = document.getElementById("signals-jump-link");
+    const psiCount = (state.topicsByPillar.psicoterapia || []).length;
+    const carreiraCount = (state.topicsByPillar.carreira || []).length;
+    const bothSelected = psiCount > 0 && carreiraCount > 0;
+
+    const shell = document.querySelector(".checkin-shell");
+    if (shell) {
+      shell.setAttribute("data-both-pillars", String(bothSelected));
+    }
+
     if (counterEl) {
-      const count = currentTopics.length;
-      counterEl.textContent = `${count} de 3 sinais selecionados`;
+      if (bothSelected) {
+        counterEl.textContent = `${totalAcrossAll} sinais selecionados (Psicoterapia e Carreira)`;
+      } else {
+        counterEl.textContent = `${totalAcrossAll} ${totalAcrossAll === 1 ? "sinal selecionado" : "sinais selecionados"}`;
+      }
     }
     if (jumpLink) {
       jumpLink.hidden = totalAcrossAll === 0;
@@ -236,10 +257,9 @@
       const topic = btn.getAttribute("data-signal-topic");
       const list = state.topicsByPillar[pillar] || [];
       const isSelected = list.includes(topic);
-      const isFull = list.length >= 3 && !isSelected;
 
       btn.setAttribute("aria-pressed", String(isSelected));
-      btn.disabled = isFull;
+      btn.disabled = false;
       const textEl = btn.querySelector(".signal-toggle__text");
       if (textEl) {
         textEl.textContent = isSelected ? "Incluído no check-in" : "Incluir no check-in";
@@ -283,14 +303,13 @@
     const chipsContainer = document.getElementById("topic-chips");
     const topicsLabel = document.getElementById("topics-label");
     const countEl = document.getElementById("topics-count");
-    const hintEl = document.getElementById("topics-hint");
     const config = pillarTopics[state.pillar] || pillarTopics.psicoterapia;
     const selected = getCurrentTopics();
-    const isAtLimit = selected.length >= 3;
 
     if (topicsLabel) topicsLabel.textContent = config.label;
-    if (countEl) countEl.textContent = `${selected.length} de 3`;
-    if (hintEl) hintEl.hidden = !isAtLimit;
+    if (countEl) {
+      countEl.textContent = `${selected.length} ${selected.length === 1 ? "selecionado" : "selecionados"}`;
+    }
 
     if (!chipsContainer) return;
 
@@ -302,7 +321,7 @@
       btn.className = "chip";
       btn.setAttribute("aria-pressed", String(isSelected));
       btn.setAttribute("data-topic", item.full);
-      btn.disabled = state.discreet || (isAtLimit && !isSelected);
+      btn.disabled = state.discreet;
       btn.textContent = item.short;
       chipsContainer.appendChild(btn);
     });
@@ -332,7 +351,7 @@
 
     if (idx >= 0) {
       list.splice(idx, 1);
-    } else if (list.length < 3) {
+    } else {
       list.push(topic);
     }
 

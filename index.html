@@ -227,7 +227,7 @@
           </div>
 
           <div class="signals-status-box" aria-live="polite">
-            <span id="signals-counter">0 de 3 sinais selecionados</span>
+            <span id="signals-counter">0 sinais selecionados</span>
             <a href="#checkin" class="signals-jump" id="signals-jump-link" hidden>
               Ir para minha mensagem ↓
             </a>
@@ -235,8 +235,9 @@
         </div>
 
         <ul class="signals-ledger" id="signals-ledger">
-          <li class="signal-row">
+          <li class="signal-row signal-row--wine">
             <div class="signal-row__title">
+              <span class="signal-row__tag">Psicoterapia · TCC</span>
               <h3>Descanso que não recupera</h3>
               <p class="signal-quote">“Durmo no fim de semana, mas na segunda-feira já acordo sem bateria.”</p>
             </div>
@@ -249,8 +250,9 @@
             </button>
           </li>
 
-          <li class="signal-row">
+          <li class="signal-row signal-row--wine">
             <div class="signal-row__title">
+              <span class="signal-row__tag">Psicoterapia · TCC</span>
               <h3>Dificuldade real de desligar</h3>
               <p class="signal-quote">“Fecho o notebook, mas a cabeça continua revisando cobranças e metas.”</p>
             </div>
@@ -263,8 +265,9 @@
             </button>
           </li>
 
-          <li class="signal-row">
+          <li class="signal-row signal-row--wine">
             <div class="signal-row__title">
+              <span class="signal-row__tag">Psicoterapia · TCC</span>
               <h3>Ansiedade de liderança</h3>
               <p class="signal-quote">“Preciso transmitir segurança à equipe enquanto sustento tudo sozinho.”</p>
             </div>
@@ -277,8 +280,9 @@
             </button>
           </li>
 
-          <li class="signal-row">
+          <li class="signal-row signal-row--wine">
             <div class="signal-row__title">
+              <span class="signal-row__tag">Psicoterapia · TCC</span>
               <h3>Síndrome do impostor</h3>
               <p class="signal-quote">“Quanto mais responsabilidades assumo, maior o receio de não dar conta.”</p>
             </div>
@@ -291,32 +295,64 @@
             </button>
           </li>
 
-          <li class="signal-row">
+          <li class="signal-row signal-row--olive">
             <div class="signal-row__title">
-              <h3>Conflito trabalho × família</h3>
-              <p class="signal-quote">“Estou fisicamente em casa, mas irritado ou ausente nos momentos importantes.”</p>
+              <span class="signal-row__tag">Carreira &amp; Mentoria</span>
+              <h3>Transição para liderança</h3>
+              <p class="signal-quote">“Assumi um cargo de gestão, mas ainda sinto falta de clareza no novo papel.”</p>
             </div>
             <p class="signal-row__desc">
-              Fronteiras diluídas entre expediente e vida pessoal, gerando culpa nos dois lados.
+              Adaptação a posições de coordenação, gerência ou diretoria sem perder a própria identidade.
             </p>
-            <button type="button" class="signal-toggle" aria-pressed="false" data-signal-pillar="psicoterapia"
-              data-signal-topic="conflitos de equilíbrio entre trabalho e família">
+            <button type="button" class="signal-toggle" aria-pressed="false" data-signal-pillar="carreira"
+              data-signal-topic="transição para cargos de gestão ou diretoria">
               <span class="signal-toggle__text">Incluir no check-in</span>
             </button>
           </li>
 
-          <li class="signal-row">
+          <li class="signal-row signal-row--olive">
             <div class="signal-row__title">
+              <span class="signal-row__tag">Carreira &amp; Mentoria</span>
+              <h3>Redefinição de rota</h3>
+              <p class="signal-quote">“Quero mudar de área ou repensar minha carreira, mas não sei por onde começar.”
+              </p>
+            </div>
+            <p class="signal-row__desc">
+              Orientação vocacional e profissional para avaliar novos caminhos com segurança.
+            </p>
+            <button type="button" class="signal-toggle" aria-pressed="false" data-signal-pillar="carreira"
+              data-signal-topic="orientação profissional e redefinição de rota">
+              <span class="signal-toggle__text">Incluir no check-in</span>
+            </button>
+          </li>
+
+          <li class="signal-row signal-row--olive">
+            <div class="signal-row__title">
+              <span class="signal-row__tag">Carreira &amp; Mentoria</span>
+              <h3>Posicionamento e limites</h3>
+              <p class="signal-quote">“Tenho dificuldade em dizer não e sustentar conversas difíceis no trabalho.”</p>
+            </div>
+            <p class="signal-row__desc">
+              Comunicação assertiva, negociação de entregas e construção de limites saudáveis.
+            </p>
+            <button type="button" class="signal-toggle" aria-pressed="false" data-signal-pillar="carreira"
+              data-signal-topic="posicionamento profissional e conversas difíceis">
+              <span class="signal-toggle__text">Incluir no check-in</span>
+            </button>
+          </li>
+
+          <li class="signal-row signal-row--olive">
+            <div class="signal-row__title">
+              <span class="signal-row__tag">Carreira &amp; Mentoria</span>
               <h3>Crescer sem se perder</h3>
               <p class="signal-quote">“Quando o trabalho vira quem você é, fica difícil reconhecer o que ainda é seu.”
               </p>
             </div>
             <p class="signal-row__desc">
-              Momento de transição, promoção, orientação profissional ou reavaliação de rota sem
-              pagar o preço com a saúde.
+              Decisões de crescimento profissional e novos ciclos sem pagar o preço com a saúde.
             </p>
             <button type="button" class="signal-toggle" aria-pressed="false" data-signal-pillar="carreira"
-              data-signal-topic="crescimento sustentável sem perder a saúde">
+              data-signal-topic="crescimento sustentável sem se perder de si">
               <span class="signal-toggle__text">Incluir no check-in</span>
             </button>
           </li>
@@ -569,10 +605,10 @@
     <section class="section" id="checkin">
       <div class="container">
         <div class="section-head">
-          <h2>Envie sua primeira mensagem sem precisar se explicar do zero.</h2>
+          <h2>Escolha o que faz sentido para você e envie sua mensagem.</h2>
           <p class="section-sub">
-            Personalize sua mensagem abaixo, ou ative o <strong>modo discreto</strong> para
-            consultar horários e valores sem detalhar sua rotina por texto.
+            Personalize sua mensagem abaixo,para
+            consultar horários e valores.
           </p>
         </div>
 
@@ -603,10 +639,7 @@
                 <label class="switch-label" for="discreet-toggle">
                   <input type="checkbox" id="discreet-toggle" />
                   <span class="switch-track" aria-hidden="true"></span>
-                  <span>
-                    <strong>Modo 1º contato discreto</strong>
-                    <small>Prefiro não detalhar demandas por mensagem, apenas consultar horários e valores.</small>
-                  </span>
+                  <strong>Sem detalhes</strong>
                 </label>
               </div>
             </div>
@@ -614,13 +647,10 @@
             <!-- Passo 2b: Contextos Dinâmicos (colapsam totalmente no modo discreto) -->
             <div class="checkin-group" id="topics-group">
               <div class="topics-header">
-                <span class="checkin-label" id="topics-label">2. Contextualize sua rotina (até 3 pontos):</span>
-                <span class="topics-count" id="topics-count" aria-live="polite">0 de 3</span>
+                <span class="checkin-label" id="topics-label">2. Contextualize sua rotina:</span>
+                <span class="topics-count" id="topics-count" aria-live="polite">0 selecionados</span>
               </div>
               <div class="chips-wrap" id="topic-chips"></div>
-              <p class="topics-hint" id="topics-hint" hidden>
-                Limite de 3 pontos atingido. Desmarque um item para trocar.
-              </p>
             </div>
 
             <!-- Passo 3: Turno (Ativo inclusive no Modo Discreto!) -->
@@ -814,8 +844,8 @@
         <strong>Aviso ético e de emergência:</strong> Este site tem caráter informativo e segue
         o Código de Ética Profissional do Psicólogo (CFP). Não realiza atendimentos de urgência ou
         emergência psiquiátrica. Em situação de crise aguda, procure o pronto-socorro mais próximo,
-        ligue para o <a href="tel:188" class="emergency-link">CVV (188)</a> ou para o
-        <a href="tel:192" class="emergency-link">SAMU (192)</a>.
+        ligue para o<a href="tel:188" class="emergency-link">CVV (188)</a>ou para o<a href="tel:192"
+          class="emergency-link">SAMU (192)</a>.
       </p>
       <p class="footer-copy">
         © <span id="current-year">2026</span> <span data-config="name">Renata Oliveira</span> · <span
