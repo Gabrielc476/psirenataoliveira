@@ -102,6 +102,7 @@
     topicsByPillar: {
       psicoterapia: [],
       carreira: [],
+      empresas: [],
       avaliar: [],
     },
     period: "no período da noite",
@@ -144,9 +145,10 @@
   };
 
   const pillarLabels = {
-    psicoterapia: "Psicoterapia Clínica (TCC)",
+    psicoterapia: "Psicoterapia Clínica",
     carreira: "Mentoria de Carreira e Orientação Profissional",
-    avaliar: "entender qual formato faz mais sentido para o meu momento (Psicoterapia em TCC ou Mentoria)",
+    empresas: "Atendimento a Empresas (palestras organizacionais, NR-1 e treinamentos)",
+    avaliar: "entender qual formato faz mais sentido para o meu momento (Psicoterapia ou Mentoria)",
   };
 
   function getCurrentTopics() {
@@ -172,7 +174,7 @@
 
     const psiTopics = state.topicsByPillar.psicoterapia || [];
     const carreiraTopics = state.topicsByPillar.carreira || [];
-    const hasBothPillars = psiTopics.length > 0 && carreiraTopics.length > 0;
+    const hasBothPillars = state.pillar !== "empresas" && psiTopics.length > 0 && carreiraTopics.length > 0;
 
     if (state.discreet) {
       const discreetSubject = hasBothPillars
@@ -276,7 +278,14 @@
       return;
     }
     const count = getCurrentTopics().length;
-    const label = state.pillar === "carreira" ? "Carreira" : state.pillar === "avaliar" ? "Avaliar" : "Psicoterapia";
+    const label =
+      state.pillar === "carreira"
+        ? "Carreira"
+        : state.pillar === "empresas"
+          ? "Empresas"
+          : state.pillar === "avaliar"
+            ? "Avaliar"
+            : "Psicoterapia";
     summaryEl.textContent =
       count > 0
         ? `${label} · ${count} ${count === 1 ? "ponto" : "pontos"} selecionados`
